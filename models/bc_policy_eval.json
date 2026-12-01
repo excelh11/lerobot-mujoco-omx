@@ -1,0 +1,620 @@
+{
+  "policy": "/workspace/work_isaac_lerobot/part2_imitation/models/bc_policy.npz",
+  "policy_description": {
+    "horizon": 10,
+    "exec_steps": 5,
+    "ensemble": 5,
+    "input_dim": 16,
+    "hidden": [
+      256,
+      256
+    ],
+    "parameters": 427820,
+    "nominal_length": 96.02,
+    "tray_reference": [
+      0.4376,
+      0.6249,
+      0.1392,
+      0.1719,
+      0.1917
+    ],
+    "observation_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper",
+      "phase",
+      "cube.u",
+      "cube.v",
+      "cube.size",
+      "cube.w",
+      "cube.h",
+      "cube_tray.u",
+      "cube_tray.v",
+      "cube_tray.dist",
+      "cube_tray.size_ratio"
+    ],
+    "control_hz": 10.0,
+    "validation_r2": [
+      0.9858,
+      0.9864,
+      0.9861,
+      0.9847,
+      0.9855
+    ],
+    "iterations": [
+      400,
+      400,
+      400,
+      400,
+      330
+    ],
+    "dataset": "data/omx_cube_pick_place_random_50",
+    "dataset_episodes": 50,
+    "dataset_frames": 4801,
+    "episode_length_range": [
+      83,
+      115
+    ]
+  },
+  "overall": {
+    "episodes": 25,
+    "success": 25,
+    "rate": 1.0,
+    "mean_steps": 79.5,
+    "mean_cube_xy_error_mm": 7.92,
+    "mean_cube_xy_error_mm_success": 7.92,
+    "max_cube_xy_error_mm_success": 18.93
+  },
+  "fixed": {
+    "episodes": 5,
+    "success": 5,
+    "rate": 1.0,
+    "mean_steps": 84.0,
+    "mean_cube_xy_error_mm": 12.07,
+    "mean_cube_xy_error_mm_success": 12.07,
+    "max_cube_xy_error_mm_success": 12.07
+  },
+  "random": {
+    "episodes": 20,
+    "success": 20,
+    "rate": 1.0,
+    "mean_steps": 78.4,
+    "mean_cube_xy_error_mm": 6.88,
+    "mean_cube_xy_error_mm_success": 6.88,
+    "max_cube_xy_error_mm_success": 18.93
+  },
+  "seed": 3,
+  "max_steps": 200,
+  "image": "/workspace/work_isaac_lerobot/part2_imitation/docs/eval_bc_success.png",
+  "episodes": [
+    {
+      "success": true,
+      "steps": 84,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2599,
+        -0.1679,
+        0.0219
+      ],
+      "cube_xy_error_mm": 12.07,
+      "tcp_cube_distance_mm": 68.54,
+      "cube_xy": [
+        0.21,
+        0.0
+      ],
+      "cube_yaw_deg": 0.0,
+      "kind": "fixed",
+      "index": 0
+    },
+    {
+      "success": true,
+      "steps": 84,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2599,
+        -0.1679,
+        0.0219
+      ],
+      "cube_xy_error_mm": 12.07,
+      "tcp_cube_distance_mm": 68.54,
+      "cube_xy": [
+        0.21,
+        0.0
+      ],
+      "cube_yaw_deg": 0.0,
+      "kind": "fixed",
+      "index": 1
+    },
+    {
+      "success": true,
+      "steps": 84,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2599,
+        -0.1679,
+        0.0219
+      ],
+      "cube_xy_error_mm": 12.07,
+      "tcp_cube_distance_mm": 68.54,
+      "cube_xy": [
+        0.21,
+        0.0
+      ],
+      "cube_yaw_deg": 0.0,
+      "kind": "fixed",
+      "index": 2
+    },
+    {
+      "success": true,
+      "steps": 84,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2599,
+        -0.1679,
+        0.0219
+      ],
+      "cube_xy_error_mm": 12.07,
+      "tcp_cube_distance_mm": 68.54,
+      "cube_xy": [
+        0.21,
+        0.0
+      ],
+      "cube_yaw_deg": 0.0,
+      "kind": "fixed",
+      "index": 3
+    },
+    {
+      "success": true,
+      "steps": 84,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2599,
+        -0.1679,
+        0.0219
+      ],
+      "cube_xy_error_mm": 12.07,
+      "tcp_cube_distance_mm": 68.54,
+      "cube_xy": [
+        0.21,
+        0.0
+      ],
+      "cube_yaw_deg": 0.0,
+      "kind": "fixed",
+      "index": 4
+    },
+    {
+      "success": true,
+      "steps": 78,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2564,
+        -0.1899,
+        0.0219
+      ],
+      "cube_xy_error_mm": 10.57,
+      "tcp_cube_distance_mm": 57.81,
+      "cube_xy": [
+        0.176,
+        -0.0492
+      ],
+      "cube_yaw_deg": 27.11,
+      "kind": "random",
+      "index": 5
+    },
+    {
+      "success": true,
+      "steps": 71,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2584,
+        -0.1768,
+        0.0219
+      ],
+      "cube_xy_error_mm": 3.56,
+      "tcp_cube_distance_mm": 56.3,
+      "cube_xy": [
+        0.2108,
+        -0.0678
+      ],
+      "cube_yaw_deg": -6.02,
+      "kind": "random",
+      "index": 6
+    },
+    {
+      "success": true,
+      "steps": 73,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2613,
+        -0.1676,
+        0.0219
+      ],
+      "cube_xy_error_mm": 12.45,
+      "tcp_cube_distance_mm": 64.9,
+      "cube_xy": [
+        0.2035,
+        -0.0592
+      ],
+      "cube_yaw_deg": 21.11,
+      "kind": "random",
+      "index": 7
+    },
+    {
+      "success": true,
+      "steps": 79,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2641,
+        -0.1756,
+        0.0219
+      ],
+      "cube_xy_error_mm": 6.04,
+      "tcp_cube_distance_mm": 59.77,
+      "cube_xy": [
+        0.178,
+        -0.0291
+      ],
+      "cube_yaw_deg": 1.51,
+      "kind": "random",
+      "index": 8
+    },
+    {
+      "success": true,
+      "steps": 78,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2567,
+        -0.185,
+        0.0219
+      ],
+      "cube_xy_error_mm": 5.98,
+      "tcp_cube_distance_mm": 65.15,
+      "cube_xy": [
+        0.2001,
+        -0.0037
+      ],
+      "cube_yaw_deg": 21.41,
+      "kind": "random",
+      "index": 9
+    },
+    {
+      "success": true,
+      "steps": 80,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2601,
+        -0.1739,
+        0.0219
+      ],
+      "cube_xy_error_mm": 6.13,
+      "tcp_cube_distance_mm": 62.76,
+      "cube_xy": [
+        0.2369,
+        -0.0431
+      ],
+      "cube_yaw_deg": 13.37,
+      "kind": "random",
+      "index": 10
+    },
+    {
+      "success": true,
+      "steps": 69,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2599,
+        -0.1747,
+        0.0219
+      ],
+      "cube_xy_error_mm": 5.32,
+      "tcp_cube_distance_mm": 58.43,
+      "cube_xy": [
+        0.2187,
+        -0.0419
+      ],
+      "cube_yaw_deg": -44.87,
+      "kind": "random",
+      "index": 11
+    },
+    {
+      "success": true,
+      "steps": 76,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2584,
+        -0.1793,
+        0.0219
+      ],
+      "cube_xy_error_mm": 1.79,
+      "tcp_cube_distance_mm": 58.2,
+      "cube_xy": [
+        0.2381,
+        -0.0412
+      ],
+      "cube_yaw_deg": -16.74,
+      "kind": "random",
+      "index": 12
+    },
+    {
+      "success": true,
+      "steps": 77,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2615,
+        -0.175,
+        0.0219
+      ],
+      "cube_xy_error_mm": 5.23,
+      "tcp_cube_distance_mm": 61.45,
+      "cube_xy": [
+        0.2324,
+        -0.0039
+      ],
+      "cube_yaw_deg": -2.58,
+      "kind": "random",
+      "index": 13
+    },
+    {
+      "success": true,
+      "steps": 71,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.253,
+        -0.1737,
+        0.0219
+      ],
+      "cube_xy_error_mm": 9.43,
+      "tcp_cube_distance_mm": 64.92,
+      "cube_xy": [
+        0.2241,
+        -0.0761
+      ],
+      "cube_yaw_deg": 18.63,
+      "kind": "random",
+      "index": 14
+    },
+    {
+      "success": true,
+      "steps": 76,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2572,
+        -0.1987,
+        0.0257
+      ],
+      "cube_xy_error_mm": 18.93,
+      "tcp_cube_distance_mm": 57.61,
+      "cube_xy": [
+        0.1962,
+        -0.0682
+      ],
+      "cube_yaw_deg": 14.45,
+      "kind": "random",
+      "index": 15
+    },
+    {
+      "success": true,
+      "steps": 80,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.261,
+        -0.1684,
+        0.0219
+      ],
+      "cube_xy_error_mm": 11.61,
+      "tcp_cube_distance_mm": 58.84,
+      "cube_xy": [
+        0.2352,
+        -0.0531
+      ],
+      "cube_yaw_deg": 11.71,
+      "kind": "random",
+      "index": 16
+    },
+    {
+      "success": true,
+      "steps": 84,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2583,
+        -0.1832,
+        0.0219
+      ],
+      "cube_xy_error_mm": 3.67,
+      "tcp_cube_distance_mm": 57.65,
+      "cube_xy": [
+        0.1909,
+        0.0164
+      ],
+      "cube_yaw_deg": 19.99,
+      "kind": "random",
+      "index": 17
+    },
+    {
+      "success": true,
+      "steps": 85,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2594,
+        -0.176,
+        0.0219
+      ],
+      "cube_xy_error_mm": 4.01,
+      "tcp_cube_distance_mm": 66.37,
+      "cube_xy": [
+        0.1853,
+        0.0279
+      ],
+      "cube_yaw_deg": 14.19,
+      "kind": "random",
+      "index": 18
+    },
+    {
+      "success": true,
+      "steps": 77,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2622,
+        -0.1748,
+        0.0219
+      ],
+      "cube_xy_error_mm": 5.63,
+      "tcp_cube_distance_mm": 66.66,
+      "cube_xy": [
+        0.2178,
+        0.0266
+      ],
+      "cube_yaw_deg": -6.43,
+      "kind": "random",
+      "index": 19
+    },
+    {
+      "success": true,
+      "steps": 81,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2566,
+        -0.17,
+        0.0215
+      ],
+      "cube_xy_error_mm": 10.57,
+      "tcp_cube_distance_mm": 71.79,
+      "cube_xy": [
+        0.2231,
+        0.0342
+      ],
+      "cube_yaw_deg": -35.79,
+      "kind": "random",
+      "index": 20
+    },
+    {
+      "success": true,
+      "steps": 86,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2593,
+        -0.1732,
+        0.0219
+      ],
+      "cube_xy_error_mm": 6.83,
+      "tcp_cube_distance_mm": 70.99,
+      "cube_xy": [
+        0.2295,
+        -0.0288
+      ],
+      "cube_yaw_deg": -1.83,
+      "kind": "random",
+      "index": 21
+    },
+    {
+      "success": true,
+      "steps": 83,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2613,
+        -0.1764,
+        0.0219
+      ],
+      "cube_xy_error_mm": 3.87,
+      "tcp_cube_distance_mm": 56.13,
+      "cube_xy": [
+        0.1802,
+        0.0108
+      ],
+      "cube_yaw_deg": -18.72,
+      "kind": "random",
+      "index": 22
+    },
+    {
+      "success": true,
+      "steps": 81,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.26,
+        -0.1769,
+        0.0219
+      ],
+      "cube_xy_error_mm": 3.11,
+      "tcp_cube_distance_mm": 67.77,
+      "cube_xy": [
+        0.231,
+        -0.0442
+      ],
+      "cube_yaw_deg": 5.56,
+      "kind": "random",
+      "index": 23
+    },
+    {
+      "success": true,
+      "steps": 83,
+      "inside": true,
+      "resting": true,
+      "released": true,
+      "cube_pos": [
+        0.2607,
+        -0.1772,
+        0.0219
+      ],
+      "cube_xy_error_mm": 2.89,
+      "tcp_cube_distance_mm": 68.29,
+      "cube_xy": [
+        0.198,
+        -0.0003
+      ],
+      "cube_yaw_deg": -27.3,
+      "kind": "random",
+      "index": 24
+    }
+  ],
+  "elapsed_s": 42.8
+}

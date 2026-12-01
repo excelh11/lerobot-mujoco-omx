@@ -1,0 +1,27 @@
+# 시연 녹화
+# 리더로 과제를 시연하면서 팔로워의 관절값과 두 카메라 영상을 LeRobotDataset으로 저장한다.
+# 저장 위치는 기본으로 ~/.cache/huggingface/lerobot/<repo_id> 아래이고, 마지막에 Hub로 올라간다.
+name: 시연 녹화
+summary: 한 과제를 정해진 횟수만큼 시연해 데이터셋으로 저장한다.
+command:
+  - "lerobot-record"
+  - "--robot.type=omx_follower"
+  - "--robot.port=/dev/omx_follower"
+  - "--robot.id=omx_follower_arm"
+  - "--robot.cameras={global: {type: opencv, index_or_path: /dev/omx_cam_global, width: 320, height: 240, fps: 30}, wrist: {type: opencv, index_or_path: /dev/omx_cam_wrist, width: 320, height: 240, fps: 30}}"
+  - "--teleop.type=omx_leader"
+  - "--teleop.port=/dev/omx_leader"
+  - "--teleop.id=omx_leader_arm"
+  - "--dataset.repo_id=excelh4/omx_cube_pick_place"
+  - "--dataset.num_episodes=50"
+  - "--dataset.single_task=파란 큐브를 집어 초록 트레이에 놓는다"
+  - "--dataset.fps=10"
+  - "--dataset.episode_time_s=20"
+  - "--dataset.reset_time_s=10"
+  - "--dataset.push_to_hub=false"
+  - "--display_data=true"
+notes:
+  - 녹화 중 오른쪽 화살표(n)는 다음 에피소드, 왼쪽 화살표(r)는 이번 에피소드 다시 녹화, Esc(q)는 종료다.
+  - 큐브를 매번 다른 자리에 두면 같은 시연 수로도 정책이 더 넓은 상황을 배운다.
+  - --dataset.push_to_hub=false로 두면 로컬에만 저장한다.
+source: https://huggingface.co/docs/lerobot/il_robots

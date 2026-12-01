@@ -1,0 +1,20 @@
+# 학습한 정책 평가 (시뮬레이터 벤치마크)
+# lerobot-eval은 EnvConfig로 등록된 시뮬레이터 벤치마크에서 정책을 돌려 성공률을 집계한다.
+# 아래는 공식 문서에 실린 LIBERO 예시 형태이며, --policy.path만 내 체크포인트로 바꿔 쓴다.
+name: 정책 평가
+summary: 등록된 시뮬레이터 벤치마크에서 성공률을 잰다.
+command:
+  - "lerobot-eval"
+  - "--policy.path=excelh4/omx_cube_pick_place_act"
+  - "--policy.device=cuda"
+  - "--env.type=libero"
+  - "--env.task=libero_object"
+  - "--env.task_ids=[0]"
+  - "--eval.n_episodes=10"
+  - "--eval.batch_size=1"
+  - "--output_dir=outputs/eval_act_omx_cube"
+notes:
+  - --env.type에 오는 이름은 시뮬레이터별 EnvConfig 이름이다(LIBERO, MetaWorld, PushT 등). 이 프로젝트의 MuJoCo 장면을 쓰려면 같은 이름으로 EnvConfig를 등록해야 한다.
+  - 성공률은 환경이 매 스텝 돌려주는 info["is_success"]로 계산한다.
+  - 이 저장소의 장면 자체는 scripts/check_imitation_physics.py로 같은 방식(자동 성공 판정)을 확인한다.
+source: https://huggingface.co/docs/lerobot/adding_benchmarks

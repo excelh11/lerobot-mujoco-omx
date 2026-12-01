@@ -1,0 +1,18 @@
+# 생성한 데이터셋과 학습 산출물은 저장소에 올리지 않는다.
+data/
+outputs/
+
+# 실행 중 생기는 캐시
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# 편집기·OS 파일
+.DS_Store
+.vscode/
+.idea/

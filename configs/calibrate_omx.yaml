@@ -1,0 +1,15 @@
+# OMX 리더·팔로워 캘리브레이션
+# OMX는 출고할 때 모터 id, 통신 파라미터, 관절 영점이 이미 맞춰져 있어 캘리브레이션 없이 바로 쓸 수 있다.
+# 팔을 분해해 다시 조립했거나, 다른 기구를 팔로워로 쓰는 경우에만 아래 명령으로 영점을 다시 잡는다.
+name: 팔로워 캘리브레이션
+summary: 팔로워의 관절 영점을 다시 잡는다.
+command:
+  - "lerobot-calibrate"
+  - "--robot.type=omx_follower"
+  - "--robot.port=/dev/omx_follower"
+  - "--robot.id=omx_follower_arm"
+notes:
+  - 같은 id를 텔레옵·기록·평가에서 계속 써야 저장된 영점을 그대로 찾는다.
+  - 리더 쪽은 --robot.* 대신 --teleop.type, --teleop.port, --teleop.id로 지정한다.
+  - udev 규칙으로 /dev/omx_follower 이름을 고정해 두면 포트가 바뀌어도 명령을 그대로 쓸 수 있다.
+source: https://huggingface.co/docs/lerobot/omx

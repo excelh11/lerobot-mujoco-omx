@@ -1,0 +1,20 @@
+# OMX 리더로 팔로워 텔레옵
+# 사람이 리더 암을 손으로 움직이면 팔로워 암이 같은 자세를 따라간다.
+# 카메라를 붙이면 화면으로 두 시점을 함께 보면서 조작할 수 있다.
+name: 텔레옵
+summary: 리더 암의 움직임을 팔로워 암이 그대로 따라간다.
+command:
+  - "lerobot-teleoperate"
+  - "--robot.type=omx_follower"
+  - "--robot.port=/dev/omx_follower"
+  - "--robot.id=omx_follower_arm"
+  - "--robot.cameras={global: {type: opencv, index_or_path: /dev/omx_cam_global, width: 320, height: 240, fps: 30}, wrist: {type: opencv, index_or_path: /dev/omx_cam_wrist, width: 320, height: 240, fps: 30}}"
+  - "--teleop.type=omx_leader"
+  - "--teleop.port=/dev/omx_leader"
+  - "--teleop.id=omx_leader_arm"
+  - "--display_data=true"
+notes:
+  - 카메라 이름을 global, wrist로 두면 이 프로젝트의 데이터셋 피처 이름(observation.images.global, observation.images.wrist)과 그대로 맞는다.
+  - 카메라 이름과 해상도는 기록·평가 단계에서도 똑같이 써야 학습한 정책이 같은 입력을 받는다.
+  - USB 카메라 경로는 연결 순서에 따라 바뀌므로 udev 규칙으로 이름을 고정해 두는 편이 안전하다.
+source: https://huggingface.co/docs/lerobot/omx

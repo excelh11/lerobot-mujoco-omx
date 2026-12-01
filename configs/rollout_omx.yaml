@@ -1,0 +1,20 @@
+# 학습한 정책을 실물 팔에서 실행
+# base 전략은 기록 없이 --duration으로 정한 만큼만 정책을 돌린다.
+# 정책이 기대하는 카메라 이름과 해상도, 과제 설명은 녹화할 때와 똑같이 맞춘다.
+name: 실물 실행
+summary: 학습한 정책으로 팔로워 암을 스스로 움직인다.
+command:
+  - "lerobot-rollout"
+  - "--strategy.type=base"
+  - "--policy.path=excelh4/omx_cube_pick_place_act"
+  - "--robot.type=omx_follower"
+  - "--robot.port=/dev/omx_follower"
+  - "--robot.id=omx_follower_arm"
+  - "--robot.cameras={global: {type: opencv, index_or_path: /dev/omx_cam_global, width: 320, height: 240, fps: 30}, wrist: {type: opencv, index_or_path: /dev/omx_cam_wrist, width: 320, height: 240, fps: 30}}"
+  - "--task=파란 큐브를 집어 초록 트레이에 놓는다"
+  - "--duration=60"
+notes:
+  - --strategy.type=sentry로 바꾸면 실행 영상을 rollout_ 이름의 데이터셋으로 계속 기록한다.
+  - 첫 실행은 손이 닿는 곳에 두고 비상 정지 방법을 준비한 뒤에 한다.
+  - 기록한 데이터셋으로 추가 학습을 하려면 sentry 전략으로 모은 영상을 쓰면 된다.
+source: https://huggingface.co/docs/lerobot/il_robots

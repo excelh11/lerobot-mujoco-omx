@@ -1,0 +1,121 @@
+<mujoco model="omx_follower">
+  <!--
+    리더-팔로워 모방학습에서 팔로워 역할을 하는 5축 로봇팔 + 평행 그리퍼.
+    이 파일만 단독으로 열어도 컴파일되며, 장면 파일(scene_cube.xml)에서 include로 끌어 쓴다.
+
+    링크 길이(관절 사이 거리)
+      base -> joint1 : 0.055   (받침 기둥 위 회전 베이스)
+      joint1 -> joint2 : 0.056 (어깨 높이)
+      joint2 -> joint3 : 0.220 (상완)
+      joint3 -> joint4 : 0.200 (전완)
+      joint4 -> joint5 : 0.068 (손목 굽힘)
+      joint5 -> tcp    : 0.062 (손목 롤 중심에서 손가락 사이 지점)
+
+    관절 이름과 순서는 데이터셋의 observation.state / action 6차원과 1:1로 대응한다.
+      joint1  베이스 회전(yaw)         joint4  손목 굽힘(flex)
+      joint2  어깨 들어올림(lift)      joint5  손목 회전(roll)
+      joint3  팔꿈치 굽힘(flex)        gripper 그리퍼 열림(병진)
+  -->
+  <compiler angle="radian" autolimits="true" balanceinertia="true" discardvisual="false"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" gravity="0 0 -9.81"/>
+
+  <default>
+    <default class="omx">
+      <joint type="hinge" damping="0.12" armature="0.004" frictionloss="0.03" limited="true"/>
+      <geom type="capsule" density="620" friction="1.0 0.005 0.0001" solref="0.008 1"/>
+      <position kp="90" kv="4" forcerange="-25 25"/>
+      <site rgba="0.11 0.36 0.78 0.35" size="0.006"/>
+    </default>
+    <default class="omx_palm">
+      <geom type="box" density="700" friction="1.0 0.005 0.0001" solref="0.008 1"/>
+    </default>
+    <default class="omx_finger">
+      <joint type="slide" damping="2.0" armature="0.0004" frictionloss="0.08" limited="true"/>
+      <geom type="box" density="900" friction="2.0 0.010 0.0001" solref="0.008 1" condim="4"/>
+      <position kp="600" kv="6" forcerange="-40 40"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="omx_dark" rgba="0.13 0.14 0.16 1" specular="0.35" shininess="0.45"/>
+    <material name="omx_mid" rgba="0.30 0.32 0.35 1" specular="0.30" shininess="0.35"/>
+    <material name="omx_pad" rgba="0.87 0.42 0.10 1" specular="0.20" shininess="0.25"/>
+  </asset>
+
+  <worldbody>
+    <body name="omx_base" pos="0 0 0" childclass="omx">
+      <!-- 책상에 고정되는 받침. 자유관절이 없으므로 월드에 단단히 붙는다. -->
+      <geom name="base_foot" type="box" size="0.075 0.075 0.010" pos="0 0 0.010" material="omx_dark"/>
+      <geom name="base_turret" type="cylinder" size="0.045 0.020" pos="0 0 0.035" material="omx_mid"/>
+
+      <body name="link1" pos="0 0 0.055">
+        <joint name="joint1" axis="0 0 1" range="-2.94 2.94"/>
+        <geom name="link1_geom" type="cylinder" size="0.036 0.028" pos="0 0 0.028" material="omx_mid"/>
+        <geom name="link1_yoke" type="box" size="0.016 0.044 0.026" pos="0.006 0 0.056" material="omx_dark"/>
+
+        <body name="link2" pos="0 0 0.056">
+          <joint name="joint2" axis="0 -1 0" range="-1.20 1.60"/>
+          <geom name="link2_geom" type="capsule" fromto="0.020 0 0  0.220 0 0" size="0.024" material="omx_mid"/>
+          <geom name="link2_hub" type="cylinder" size="0.030 0.020" pos="0 0 0" zaxis="0 1 0" material="omx_dark"/>
+
+          <body name="link3" pos="0.220 0 0">
+            <joint name="joint3" axis="0 -1 0" range="-2.40 2.40"/>
+            <geom name="link3_geom" type="capsule" fromto="0.010 0 0  0.200 0 0" size="0.021" material="omx_mid"/>
+            <geom name="link3_hub" type="cylinder" size="0.026 0.016" pos="0 0 0" zaxis="0 1 0" material="omx_dark"/>
+
+            <body name="link4" pos="0.200 0 0">
+              <joint name="joint4" axis="0 -1 0" range="-1.90 1.90"/>
+              <geom name="link4_geom" type="capsule" fromto="0.010 0 0  0.068 0 0" size="0.018" material="omx_mid"/>
+              <geom name="link4_hub" type="cylinder" size="0.022 0.014" pos="0 0 0" zaxis="0 1 0" material="omx_dark"/>
+
+              <body name="link5" pos="0.068 0 0">
+                <joint name="joint5" axis="1 0 0" range="-3.00 3.00"/>
+                <geom name="link5_geom" type="cylinder" size="0.017 0.012" pos="0.012 0 0" zaxis="1 0 0" material="omx_mid"/>
+                <!-- 손목 카메라: 손목 롤(link5)에 붙어 손가락과 큐브를 정면으로 본다. -->
+                <camera name="wrist" pos="0.005 -0.055 0.050" xyaxes="0.601749 -0.798685 0.000000 0.383311 0.288796 0.877308" fovy="80"/>
+
+                <body name="gripper_palm" pos="0.024 0 0" childclass="omx_palm">
+                  <geom name="palm_geom" size="0.012 0.030 0.012" pos="0.012 0 0" material="omx_dark"/>
+                  <site name="tcp" pos="0.040 0 0"/>
+
+                  <body name="finger_left" pos="0.030 0.012 0" childclass="omx_finger">
+                    <joint name="gripper" axis="0 1 0" range="0 0.028"/>
+                    <geom name="finger_left_geom" size="0.016 0.0045 0.011" pos="0.016 0.0045 0" material="omx_pad"/>
+                  </body>
+
+                  <body name="finger_right" pos="0.030 -0.012 0" childclass="omx_finger">
+                    <joint name="gripper_mirror" axis="0 -1 0" range="0 0.028"/>
+                    <geom name="finger_right_geom" size="0.016 0.0045 0.011" pos="0.016 -0.0045 0" material="omx_pad"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <!-- 오른쪽 손가락은 왼쪽 손가락과 같은 값을 받아 반대 방향으로 움직인다. -->
+    <joint name="finger_sync" joint1="gripper_mirror" joint2="gripper" polycoef="0 1 0 0 0" solref="0.006 1"/>
+  </equality>
+
+  <actuator>
+    <position name="act_joint1" joint="joint1" class="omx" kp="120" kv="5" ctrlrange="-2.94 2.94" forcerange="-30 30"/>
+    <position name="act_joint2" joint="joint2" class="omx" kp="180" kv="6" ctrlrange="-1.20 1.60" forcerange="-40 40"/>
+    <position name="act_joint3" joint="joint3" class="omx" kp="140" kv="5" ctrlrange="-2.40 2.40" forcerange="-30 30"/>
+    <position name="act_joint4" joint="joint4" class="omx" kp="90" kv="4" ctrlrange="-1.90 1.90" forcerange="-20 20"/>
+    <position name="act_joint5" joint="joint5" class="omx" kp="45" kv="2" ctrlrange="-3.00 3.00" forcerange="-12 12"/>
+    <position name="act_gripper" joint="gripper" class="omx_finger" kp="600" kv="6" ctrlrange="0 0.028" forcerange="-40 40"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="joint1_pos" joint="joint1"/>
+    <jointpos name="joint2_pos" joint="joint2"/>
+    <jointpos name="joint3_pos" joint="joint3"/>
+    <jointpos name="joint4_pos" joint="joint4"/>
+    <jointpos name="joint5_pos" joint="joint5"/>
+    <jointpos name="gripper_pos" joint="gripper"/>
+  </sensor>
+</mujoco>

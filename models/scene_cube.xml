@@ -1,0 +1,68 @@
+<mujoco model="omx_cube_scene">
+  <!--
+    모방학습 과제 장면: 책상 위 파란 큐브(한 변 30mm)를 집어 초록 트레이(안쪽 80mm)에 놓는다.
+
+    좌표 기준
+      z = 0      책상 상판
+      로봇 베이스 원점 (0, 0, 0), 정면은 +x
+      큐브 중심  z = 0.015  (책상 위에 놓였을 때)
+      트레이 바닥 z = 0.007, 큐브가 트레이에 앉으면 중심 z = 0.022
+
+    카메라는 두 대다.
+      global  책상 바깥에서 큐브와 트레이를 함께 보는 3인칭 시점
+      wrist   link5에 붙어 손가락 끝을 내려다보는 1인칭 시점
+    두 카메라 모두 320x240 해상도로 오프스크린 렌더링한다.
+  -->
+  <include file="omx_follower.xml"/>
+
+  <statistic center="0.20 -0.06 0.16" extent="0.85"/>
+
+  <visual>
+    <global offwidth="320" offheight="240" elevation="-24" azimuth="132" fovy="45"/>
+    <quality shadowsize="1024" offsamples="4"/>
+    <headlight ambient="0.22 0.22 0.24" diffuse="0.42 0.42 0.42" specular="0.08 0.08 0.08"/>
+    <map znear="0.004" zfar="10"/>
+  </visual>
+
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.92 0.94 0.97" rgb2="0.66 0.73 0.82" width="256" height="256"/>
+    <texture name="floor_checker" type="2d" builtin="checker" rgb1="0.22 0.27 0.35" rgb2="0.86 0.88 0.91" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_checker" texrepeat="10 10" reflectance="0.04"/>
+    <material name="desk_mat" rgba="0.58 0.57 0.55 1" specular="0.08" shininess="0.10"/>
+    <material name="desk_leg_mat" rgba="0.42 0.44 0.47 1" specular="0.15" shininess="0.15"/>
+    <material name="cube_mat" rgba="0.10 0.26 0.72 1" specular="0.25" shininess="0.30"/>
+    <material name="tray_mat" rgba="0.10 0.62 0.32 1" specular="0.18" shininess="0.20"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0.45 -0.35 0.95" dir="-0.35 0.30 -1" directional="true" diffuse="0.70 0.70 0.68" specular="0.20 0.20 0.20"/>
+    <light name="fill" pos="-0.35 0.45 0.75" dir="0.40 -0.40 -0.80" directional="true" diffuse="0.30 0.32 0.35"/>
+
+    <!-- 바닥과 책상 -->
+    <geom name="floor" type="plane" pos="0 0 -0.720" size="3 3 0.05" material="floor_mat" contype="1" conaffinity="1"/>
+    <geom name="desk_top" type="box" size="0.460 0.360 0.015" pos="0.190 -0.045 -0.015" material="desk_mat"/>
+    <geom name="desk_leg_fl" type="box" size="0.020 0.020 0.352" pos="-0.245 -0.380 -0.367" material="desk_leg_mat"/>
+    <geom name="desk_leg_fr" type="box" size="0.020 0.020 0.352" pos="0.625 -0.380 -0.367" material="desk_leg_mat"/>
+    <geom name="desk_leg_bl" type="box" size="0.020 0.020 0.352" pos="-0.245 0.290 -0.367" material="desk_leg_mat"/>
+    <geom name="desk_leg_br" type="box" size="0.020 0.020 0.352" pos="0.625 0.290 -0.367" material="desk_leg_mat"/>
+
+    <!-- 3인칭 카메라 -->
+    <camera name="global" pos="0.560 -0.440 0.440" xyaxes="0.737585 0.675254 -0.000000 -0.437882 0.478302 0.761241" fovy="52"/>
+
+    <!-- 파지 대상: 한 변 30mm 파란 큐브. 에피소드마다 위치와 방향을 바꾼다. -->
+    <body name="cube" pos="0.210 0.000 0.015">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.015 0.015 0.015" mass="0.020" material="cube_mat" friction="1.2 0.010 0.0001" condim="4"/>
+    </body>
+
+    <!-- 적재 대상: 안쪽 한 변 80mm 초록 트레이. 월드에 고정되어 움직이지 않는다. -->
+    <body name="tray" pos="0.260 -0.180 0">
+      <geom name="tray_base" type="box" size="0.0425 0.0425 0.0035" pos="0 0 0.0035" material="tray_mat"/>
+      <geom name="tray_wall_py" type="box" size="0.0450 0.0025 0.0120" pos="0 0.0425 0.0120" material="tray_mat"/>
+      <geom name="tray_wall_ny" type="box" size="0.0450 0.0025 0.0120" pos="0 -0.0425 0.0120" material="tray_mat"/>
+      <geom name="tray_wall_px" type="box" size="0.0025 0.0400 0.0120" pos="0.0425 0 0.0120" material="tray_mat"/>
+      <geom name="tray_wall_nx" type="box" size="0.0025 0.0400 0.0120" pos="-0.0425 0 0.0120" material="tray_mat"/>
+      <site name="tray_center" pos="0 0 0.022" rgba="0.10 0.62 0.32 0.0" size="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

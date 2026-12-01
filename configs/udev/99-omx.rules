@@ -1,0 +1,23 @@
+# OMX 리더·팔로워·카메라 고정 이름 규칙
+#
+# USB 포트 이름(ttyACM0, video0)은 꽂는 순서에 따라 바뀐다. 그래서 장치의 일련번호로
+# 고정 이름을 붙여 두고, 명령에서는 그 이름만 쓴다.
+#
+# 1) 일련번호 확인
+#      ls -l /dev/serial/by-id/
+#      udevadm info -a -n /dev/video0 | grep -m1 serial
+# 2) 아래 ATTRS{serial} 값을 실제 값으로 바꾼다.
+# 3) /etc/udev/rules.d/99-omx.rules 로 저장한 뒤 적용한다.
+#      sudo udevadm control --reload-rules && sudo udevadm trigger
+# 4) 두 장치를 뽑았다가 다시 꽂고 이름이 생겼는지 확인한다.
+#      ls -l /dev/omx_follower /dev/omx_leader /dev/omx_cam_global /dev/omx_cam_wrist
+
+# 리더·팔로워 암 (ROBOTIS OpenRB-150, FTDI 계열)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="228BDD7B503059384C2E3120FF0A2B19", SYMLINK+="omx_follower", MODE="0666"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="67E1ED68503059384C2E3120FF092234", SYMLINK+="omx_leader", MODE="0666"
+
+# USB 카메라 두 대
+# 같은 모델의 카메라는 일련번호가 같아서 서로 구분되지 않는다. 이때는 꽂힌 USB 포트 경로로 구분한다.
+#   udevadm info -a -n /dev/video0 | grep -m1 KERNELS
+SUBSYSTEM=="video4linux", KERNELS=="1-1.2", SYMLINK+="omx_cam_global", MODE="0666"
+SUBSYSTEM=="video4linux", KERNELS=="1-1.3", SYMLINK+="omx_cam_wrist", MODE="0666"
